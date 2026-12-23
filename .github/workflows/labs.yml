@@ -1,0 +1,16 @@
+name: NEOMEN LABS checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify calculations, imports and editorial privacy
+        run: node test.cjs
+      - name: Rebuild the pilot issue
+        run: node issue-demo.cjs && git diff --exit-code NEOMEN-Sin-Membrete.html
+      - name: Test all six tools in Chrome at two widths
+        run: bash browser-test.sh
