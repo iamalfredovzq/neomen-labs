@@ -1,0 +1,9 @@
+*.json
+*.jpg
+*.png
+*.webp
+*.csv
+*.pdf
+.env*
+.DS_Store
+NEOMEN-Issue-Zero.html

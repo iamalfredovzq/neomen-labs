@@ -1,0 +1,11 @@
+const fs=require('node:fs'),vm=require('node:vm');
+const src=fs.readFileSync(__dirname+'/NEOMEN-LABS.html','utf8').split('<script>')[1].split('</script>')[0];
+const {magazine}=vm.runInNewContext(src.split('\ninit();')[0]+';({magazine})');
+const pages=[
+['Sin membrete','¿Cuántos editores de moda serían relevantes sin el nombre de su revista?\n\nUn ejercicio de NEOMEN LABS en cinco páginas.',0],
+['01 / La silla vacía','Imagina que mañana desaparece el nombre de esta revista. Quedan la fotografía que elegimos, la prenda a la que le dedicamos seis páginas y la firma de quien escribió el texto. ¿Qué te haría quedarte?\n\nEn la primera fila de un desfile hay dos cosas que se parecen mucho desde lejos. Una es el asiento que consigue la publicación. La otra es la mirada de quien se sienta ahí. Solo una se puede heredar con el puesto.',1],
+['02 / El saco','En la mesa de cierre hay dos fotografías del mismo saco. En la primera, el modelo está de pie. La luz dibuja una línea impecable entre el cuello y el puño. En la segunda, el modelo se sienta y la solapa se levanta hasta tocarle la mandíbula.\n\nEl comunicado habla de comodidad. ¿Cuál de las dos fotografías publicarías? ¿Y qué le preguntarías al diseñador después de verlas juntas?',2],
+['03 / El pie de foto','Un pie de foto puede decir cuánto cuesta un pantalón. También puede explicar por qué la costura gira hacia delante, mencionar a quien hizo el patrón o admitir que la muestra llegó dos tallas arriba y hubo que sujetarla con pinzas.\n\nLa próxima vez que abras una revista, busca ese pequeño espacio entre la imagen y el crédito. Ahí se ve con frecuencia cuánto trabajo hizo la redacción después de recibir las fotografías.',3],
+['04 / La prueba','Durante una semana, guarda tres críticas de moda sin el nombre de su autor, su medio ni su número de seguidores. Vuelve a leerlas el domingo. Subraya la frase que te hizo mirar otra vez la prenda.\n\nAhora devuelve las firmas. ¿A quién volverías a leer?\n\nEse es también el examen que proponemos para estas páginas.',5]
+].map(([title,body,color],i)=>({title,body,color,author:'NEOMEN LABS',season:'Edición piloto / 00',credit:'Forma generativa · Estudio 0'+(i+1),img:''}));
+fs.writeFileSync('NEOMEN-Sin-Membrete.html',magazine(pages));
